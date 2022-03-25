@@ -1,4 +1,7 @@
 Welcome to the ImprovedFaction wiki!
+Here I will explain how to use this plugin on your server
+
+### For devs:
 I will explain how to create a extension with examples of the already existing ones.
 
 # Setup
@@ -13,7 +16,8 @@ The packages need to be: extension.<YourExtensionNameinLowerCase>
 Now create a Main.class. This will extend the io.github.toberocat.improvedfactions.extentions.Extension. Implement all functions.
 
 After you have done that, it should look like this:
-`package extension.example;
+```
+package extension.example;
 
 import io.github.toberocat.improvedfactions.extentions.Extension;
 import io.github.toberocat.improvedfactions.extentions.ExtensionRegistry;
@@ -24,7 +28,7 @@ public class Main extends Extension {
     protected ExtensionRegistry register() {
         return null;
     }
-}`
+}```
 
 Now create a new registry. The first parameter is the name. The second is the current extension version. The thrid is a array of the factions version
 
