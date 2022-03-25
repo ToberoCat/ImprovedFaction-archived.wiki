@@ -18,15 +18,17 @@ Now you need add the files as dependencies.
 
 Click on your project > Properites > Java Build Path > Libraries > Add external JARS
 Now select the improved factions jar and spigot jar
- 
 
-After you have done that, you need to create the project layout.
+## Creating your extension
+
+After you have successfully done that, you need to create the project layout.
 The packages need to be: extension.<YourExtensionNameinLowerCase>
 
-Now create a Main.class. This will extend the io.github.toberocat.improvedfactions.extentions.Extension. Implement all functions.
+Now create a Main.class. This must extend `io.github.toberocat.improvedfactions.extentions.Extension`. Without the class, IF wont be able to load your extension.
+Now you need to implement all functions.
 
-After you have done that, it should look like this:
-```
+Your code should look very similar to this:
+```java
 package extension.example;
 
 import io.github.toberocat.improvedfactions.extentions.Extension;
@@ -41,15 +43,26 @@ public class Main extends Extension {
 }
 ```
 
-Now create a new registry. The first parameter is the name. The second is the current extension version. The thrid is a array of the factions version
+### Creating your registry
+This is very important for IF to recognize your extension. The most important thing is that your extension name is equal to your package
+After the name, you have to pass the version and the versions the extension is compatible with (IF plugin version)
 
-Looks like this in my extension:
+Now my Main.class looks like this:
 
-` 
+```java
+package extension.example;
+
+import io.github.toberocat.improvedfactions.extentions.Extension;
+import io.github.toberocat.improvedfactions.extentions.ExtensionRegistry;
+
+public class Main extends Extension {
+    
    @Override
    protected ExtensionRegistry register() {
       return new ExtensionRegistry("Example", "Snap-1.0", new String[] {
          "BETAv4.0.0", "BETAv3.0.0"
-   });
+      });
+   }
 }
-`
+
+```
