@@ -28,7 +28,8 @@ public class Main extends Extension {
     protected ExtensionRegistry register() {
         return null;
     }
-}```
+}
+```
 
 Now create a new registry. The first parameter is the name. The second is the current extension version. The thrid is a array of the factions version
 
