@@ -11,10 +11,14 @@ In this tutorial, I will tell you how to create your first extension and load ho
 
 Currently there is no maven / gradle bind. So you need download the file from spigotmc (Downloadable [here](https://www.spigotmc.org/resources/improved-factions.95617/)).
 
+## Creating & setup for your extension
+
 When you have done that, create a new none maven project (I'll be using [eclipse](https://www.eclipse.org/ide/) for this).
 Now you need add the files as dependencies.
 
-Click on your project > 
+Click on your project > Properites > Java Build Path > Libraries > Add external JARS
+Now select the improved factions jar and spigot jar
+ 
 
 After you have done that, you need to create the project layout.
 The packages need to be: extension.<YourExtensionNameinLowerCase>
