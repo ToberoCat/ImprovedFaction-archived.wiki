@@ -69,8 +69,10 @@ public class Main extends Extension {
 
 # Functions
 
-`preInit()` => This gets called to before many data gets loaded. Add here your DataListeners (eg: FactionDataLoader) Return true if the plugin can enable, false for disableing
+`preInit()` => This gets called to before many data gets loaded. Add here your DataListeners (eg: FactionDataLoader) Return true if the plugin can enable, false for disabling
+
 `OnEnable()` => This gets called when the extension should enable
+
 `OnDisable()` => This gets called when the extension should disable
 
 # Adding commands
