@@ -66,3 +66,21 @@ public class Main extends Extension {
 }
 
 ```
+
+# Functions
+
+`preInit()` => This gets called to before many data gets loaded. Add here your DataListeners (eg: FactionDataLoader) Return true if the plugin can enable, false for disableing
+`OnEnable()` => This gets called when the extension should enable
+`OnDisable()` => This gets called when the extension should disable
+
+# Adding commands
+
+First you need to create a new package. It doesn't matter where you put this, but I will put it in `extension.example.commands`
+In the newly created package add a new java file, I will call it `Die.java`. This class should extend SubCommand. Implement all functions and a contructor.
+
+When you added everything, it will look like this:
+```java
+
+```
+ 
+
