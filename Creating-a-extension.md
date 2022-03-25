@@ -7,8 +7,14 @@ Without knowing at least the basics, you will get confused very fast & your code
 
 In this tutorial, I will tell you how to create your first extension and load hook it up with the improved factions system
 
+## Downloading the plugin
 
-Currently there is no maven / gradle bind. So you need to create a new project, add spigot as dependency and the imporvedFactions file (Downloadable [here](https://www.spigotmc.org/resources/improved-factions.95617/))
+Currently there is no maven / gradle bind. So you need download the file from spigotmc (Downloadable [here](https://www.spigotmc.org/resources/improved-factions.95617/)).
+
+When you have done that, create a new none maven project (I'll be using [eclipse](https://www.eclipse.org/ide/) for this).
+Now you need add the files as dependencies.
+
+Click on your project > 
 
 After you have done that, you need to create the project layout.
 The packages need to be: extension.<YourExtensionNameinLowerCase>
