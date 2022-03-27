@@ -67,6 +67,18 @@ public class Main extends Extension {
 
 ```
 
+## Loading your extension
+
+When you have confirmed that your code looks similar to the mine, you can now click on your project > Export > jar file.
+Then press next. Select your plugin folder and go to ImprovedFactions. In there you will find a folder called Extensions. If there ain't one, create it. In there place your Extension. It must have the same name as your package (Casing will be ignored).
+
+Afer you have set it as path, press Finish and confirm, if you get any warnings.
+
+Now reload your server. If everything went right, you should now see the message appear saying:
+Successfully loaded <ExtensionName> version <Version>
+
+If you get any errors, please check if your registry was writen correctly. If you still have problems, join my support discord. I will help you personally
+
 # Functions
 
 `preInit()` => This gets called to before many data gets loaded. Add here your DataListeners (eg: FactionDataLoader) Return true if the plugin can enable, false for disabling
@@ -78,11 +90,101 @@ public class Main extends Extension {
 # Adding commands
 
 First you need to create a new package. It doesn't matter where you put this, but I will put it in `extension.example.commands`
-In the newly created package add a new java file, I will call it `Die.java`. This class should extend SubCommand. Implement all functions and a contructor.
+In the newly created package add a new java file, I will call it `KillMemberCommand.java`. This class should extend SubCommand. Implement all functions and a contructor.
 
 When you added everything, it will look like this:
 ```java
+package extension.example.command;
 
+import io.github.toberocat.improvedfactions.commands.subCommands.SubCommand;
+import org.bukkit.entity.Player;
+
+import java.util.List;
+
+public class KillMemberCommand extends SubCommand {
+    
+    public KillMemberCommand(String subCommand, String descriptionKey) {
+        super(subCommand, descriptionKey);
+    }
+
+    @Override
+    protected void CommandExecute(Player player, String[] strings) {
+        
+    }
+
+    @Override
+    protected List<String> CommandTab(Player player, String[] strings) {
+        return null;
+    }
+}
 ```
  
+Now remove the constructor arguments and place them manually. When you have done that, you can start adding functionallity
+CommandTab gets executed whenever a player has entered your command. To get all tab resolts after it, you need to return A List with Strings.
 
+CommandExecute triggers everytime your command gets called
+
+getSettings is a methode that allows you to set command execution requirements.
+
+
+Final command:
+```java
+package extension.example.command;
+
+import io.github.toberocat.improvedfactions.commands.subCommands.SubCommand;
+import io.github.toberocat.improvedfactions.commands.subCommands.SubCommandSettings;
+import io.github.toberocat.improvedfactions.factions.Faction;
+import io.github.toberocat.improvedfactions.factions.FactionUtils;
+import org.bukkit.Bukkit;
+import org.bukkit.OfflinePlayer;
+import org.bukkit.entity.Player;
+
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+
+public class KillMemberCommand extends SubCommand {
+
+    public KillMemberCommand() {
+        super("killMember", ""); // Description keys will be covered with the lang files
+    }
+
+    @Override
+    public SubCommandSettings getSettings() {
+        return super.getSettings().setNeedsFaction(SubCommandSettings.NYI.Yes).setNeedsAdmin(true);
+    }
+
+    @Override
+    protected void CommandExecute(Player player, String[] args) {
+        if (args.length != 1) {
+            CommandExecuteError(CommandExecuteError.NotEnoughArgs, player);
+            return;
+        }
+        
+        Faction faction = FactionUtils.getFaction(player); // faction wont be null, unless there is a problem within the code
+        OfflinePlayer offlinePlayer = Bukkit.getOfflinePlayer(args[0]);
+        if (offlinePlayer == null) {
+            CommandExecuteError(CommandExecuteError.PlayerNotFound, player);
+            return;
+        }
+        
+        if (Arrays.stream(faction.getMembers()).noneMatch(x -> x.getUuid().equals(offlinePlayer.getUniqueId()))) {
+            player.sendMessage("Player isn't in your faction");
+            return;
+        }
+        
+        player.sendMessage("Killed player " + args[0]);
+        if (!offlinePlayer.isOnline()) return;
+        
+        offlinePlayer.getPlayer().damage(999999);
+    }
+
+    @Override
+    protected List<String> CommandTab(Player player, String[] strings) {
+        Faction faction = FactionUtils.getFaction(player);
+        if (faction == null) return new ArrayList<>();
+        
+        return Arrays.stream(faction.getMembers()).map(x -> Bukkit.getOfflinePlayer(x.getUuid()).getName()).toList();
+    }
+}
+```
